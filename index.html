@@ -46,7 +46,7 @@ h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;line-height:
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-svg.ic{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg.ic{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 
 .shell{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);min-height:100vh}
 .side{display:none}
@@ -437,36 +437,36 @@ body.is-viewer form[data-form]:not([data-form="pass"]):not([data-form="unlock"])
 <script>
 (function(){
 var ICONS={
- home:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
- plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',
- list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
- cog:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
- pulse:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
- clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
- search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
- trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
- edit:'<path d="M4 20h4L19 9l-4-4L4 16v4z"/>',
- logout:'<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',
- users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 5a3.5 3.5 0 010 7M18 15c2.5.5 4 2 4 5"/>',
- box:'<path d="M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10"/>',
- file:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
- check:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 12l2 2 4-4M9 4V3h6v1"/>',
- chart:'<path d="M4 20V4M4 20h16M9 20v-7M14 20V8M19 20v-5"/>',
+ home:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+ plus:'<path d="M5 12h14M12 5v14"/>',minus:'<path d="M5 12h14"/>',
+ list:'<path d="M3 6h.01M3 12h.01M3 18h.01M8 6h13M8 12h13M8 18h13"/>',
+ cog:'<path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>',
+ pulse:'<path d="M22 12h-2.48a2 2 0 00-1.93 1.46l-2.35 8.36a.25.25 0 01-.48 0L9.24 2.18a.25.25 0 00-.48 0l-2.35 8.36A2 2 0 014.49 12H2"/>',
+ clip:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"/>',
+ search:'<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/>',
+ trash:'<path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2M10 11v6M14 11v6"/>',
+ edit:'<path d="M17 3a2.85 2.83 0 114 4L7.5 20.5 2 22l1.5-5.5zM15 5l4 4"/>',
+ logout:'<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>',
+ users:'<path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/><circle cx="9" cy="7" r="4"/>',
+ box:'<path d="M7.5 4.27l9 5.15M21 8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16zM3.3 7L12 12l8.7-5M12 22V12"/>',
+ file:'<path d="M15 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V7zM14 2v4a2 2 0 002 2h4M10 9H8M16 13H8M16 17H8"/>',
+ check:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2M9 14l2 2 4-4"/>',
+ chart:'<path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/>',
  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
- sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
- moon:'<path d="M20 14A8 8 0 1110 4a7 7 0 0010 10z"/>',
- auto:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18"/>',
- x:'<path d="M6 6l12 12M18 6L6 18"/>',
- arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
- print:'<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>',
- temp:'<path d="M10 14V5a2 2 0 014 0v9a4 4 0 11-4 0z"/>',
- bell:'<path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/>',
- dash:'<path d="M4 13h6V4H4zM14 20h6V4h-6zM4 20h6v-3H4z"/>',
- dl:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
- ok:'<path d="M5 12l5 5 9-10"/>',
- shield:'<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
- cross:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
- pill:'<rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/>'
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+ moon:'<path d="M12 3a6 6 0 009 9 9 9 0 11-9-9z"/>',
+ auto:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18z" fill="currentColor" fill-opacity=".25"/>',
+ x:'<path d="M18 6L6 18M6 6l12 12"/>',
+ arrow:'<path d="M5 12h14M12 5l7 7-7 7"/>',
+ print:'<path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/>',
+ temp:'<path d="M14 4v10.54a4 4 0 11-4 0V4a2 2 0 014 0z"/>',
+ bell:'<path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 003.4 0"/>',
+ dash:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+ dl:'<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+ ok:'<path d="M20 6L9 17l-5-5"/>',
+ shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 01-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 011-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 011.52 0C14.51 3.81 17 5 19 5a1 1 0 011 1zM9 12l2 2 4-4"/>',
+ cross:'<path d="M4 9a2 2 0 00-2 2v2a2 2 0 002 2h4a1 1 0 011 1v4a2 2 0 002 2h2a2 2 0 002-2v-4a1 1 0 011-1h4a2 2 0 002-2v-2a2 2 0 00-2-2h-4a1 1 0 01-1-1V4a2 2 0 00-2-2h-2a2 2 0 00-2 2v4a1 1 0 01-1 1z"/>',
+ pill:'<path d="M10.5 20.5l10-10a4.95 4.95 0 10-7-7l-10 10a4.95 4.95 0 107 7zM8.5 8.5l7 7"/>'
 };
 function ic(n){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[n]+'</svg>';}
 
@@ -589,6 +589,22 @@ T.en.outer='Outer cabinet';T.en.inner='Inner cabinet';T.en.boxWord='box(es)';T.e
 T.en.perBox='Units per box';T.en.wd='Withdraw a box';T.en.wdHelp='Boxes leave the inner cabinet and their units are added to the outer cabinet.';T.en.wdDone='Box withdrawn and units added to the outer cabinet';
 T.en.wdOver='More boxes than available inside';T.en.needPerBox='Enter units per box';T.en.moveTr='Box withdrawn';T.en.wdHint='Withdraw a box';
 T.ar.analytics='التحليلات المتقدمة';T.ar.anRepeat='تكرار الزيارات';T.ar.anHeat='خريطة الأقسام';T.ar.anAbc='تحليل ABC';T.ar.anFc='تنبؤ الاستهلاك';T.ar.anMed='الدواء';T.ar.repCrit='معيار التنبيه: «تنبيه» = نفس الحالة 3 مرات أو أكثر خلال 90 يوم، أو 4 زيارات فأكثر خلال 30 يوم. «متابعة» = نفس الحالة مرتين، أو 3 زيارات خلال 30 يوم. التنبيه مؤشر للمراجعة الطبية وليس تشخيصًا.';T.ar.repNone='لا توجد حالات متكررة حاليًا.';T.ar.repAlert='تنبيه';T.ar.repWatch='متابعة';T.ar.rep7='7 أيام';T.ar.rep30='30 يوم';T.ar.rep90='90 يوم';T.ar.repCond='الحالة المتكررة';T.ar.repCondN='عدد التكرار';T.ar.repHistory='الزيارات المرتبطة بالحالة';T.ar.repSame='نفس الشكوى سُجلت {n} مرة خلال آخر 90 يوم، يلزم مراجعة الطبيب';T.ar.repFreq='زيارات متكررة: 7 أيام ({a}) · 30 يوم ({b}) · 90 يوم ({c})';T.ar.hmDay='يومي (14 يوم)';T.ar.hmWeek='أسبوعي (8 أسابيع)';T.ar.hmMonth='شهري (6 شهور)';T.ar.allTypes='كل الأنواع';T.ar.allShifts='كل الورديات';T.ar.hmTotal='الإجمالي';T.ar.hmInj='إصابات';T.ar.hmEmps='عدد الموظفين';T.ar.hmRate='إصابات لكل 100 موظف';T.ar.hmTop='الأعلى إصابات';T.ar.hmCrit='العدد = زيارات مسجلة بالقسم في الفترة المعروضة. الوردية تُحسب من وقت الزيارة: صباحية 08:00–15:59، مسائية 16:00–23:59، ليلية 00:00–07:59 (الزيارات بدون وقت لا تظهر عند اختيار وردية). معدل الإصابات = إصابات القسم ÷ عدد موظفي القسم المسجلين × 100.';T.ar.abcMonths='شهور';T.ar.abcUnits='الكمية (وحدات)';T.ar.abcValue='قيمة الاستهلاك';T.ar.abcShare='النسبة';T.ar.abcCum='التراكمي';T.ar.abcClass='الفئة';T.ar.abcTotal='إجمالي قيمة الاستهلاك';T.ar.abcWatch='رصيد منخفض';T.ar.abcNoPrice='بعض الصرف بدون سعر';T.ar.abcNoPriceN='{n} صنف فيه صرف بدون سعر مسجل، فقيمته ناقصة. سجّل سعر العلبة في المخزن.';T.ar.abcCrit='القيمة = الكمية المصروفة × سعر الوحدة وقت الصرف. A = الأصناف التي تمثل أول 80% من القيمة، B = حتى 95%، C = الباقي. للأولوية في الشراء والجرد، وليست بديلًا عن قرار الصيدلي.';T.ar.fcTitle='الاستهلاك المتوقع للشهر القادم';T.ar.fcActual='الشهر الماضي (فعلي)';T.ar.fcForecast='المتوقع';T.ar.fcStock='الرصيد';T.ar.fcCover='يكفي (شهر)';T.ar.fcOutDate='النفاد المتوقع';T.ar.fcReorder='الكمية المقترحة للطلب';T.ar.fcAtRisk='أصناف معرّضة للنفاد';T.ar.fcHist='شهور كاملة متاحة';T.ar.fcMonthly='الاستهلاك الشهري';T.ar.fcs_ok='كافٍ';T.ar.fcs_low='منخفض';T.ar.fcs_short='ينفد قريبًا';T.ar.fcs_out='نافد';T.ar.fcs_expired='منتهي الصلاحية';T.ar.fcExpUnits='منتهي: {n}';T.ar.fcInsufficient='البيانات غير كافية للتنبؤ: يلزم 3 شهور كاملة على الأقل من الصرف المسجل، والمتاح {n}. يظهر الاستهلاك الفعلي فقط.';T.ar.fcCrit='المتوقع = متوسط مرجّح لآخر 3 شهور كاملة (الأحدث وزنه 3 ثم 2 ثم 1). الرقم بين قوسين = ما كان سيتوقعه النظام للشهر الماضي. الرصيد المتاح لا يشمل الدفعات منتهية الصلاحية. الكمية المقترحة = المتوقع + 20% احتياطي − الرصيد الصالح، بالعلب. تقدير إحصائي يراجعه الصيدلي أو الطبيب.';T.en.analytics='Advanced analytics';T.en.anRepeat='Repeat visits';T.en.anHeat='Department heatmap';T.en.anAbc='ABC analysis';T.en.anFc='Consumption forecast';T.en.anMed='Medicine';T.en.repCrit='Alert rule: "Alert" = same condition 3+ times within 90 days, or 4+ visits within 30 days. "Watch" = same condition twice, or 3 visits within 30 days. An alert is a prompt for medical review, not a diagnosis.';T.en.repNone='No repeat cases at the moment.';T.en.repAlert='Alert';T.en.repWatch='Watch';T.en.rep7='7 days';T.en.rep30='30 days';T.en.rep90='90 days';T.en.repCond='Repeated condition';T.en.repCondN='Times';T.en.repHistory='Visits linked to this condition';T.en.repSame='Same complaint recorded {n} time(s) in the last 90 days, doctor review advised';T.en.repFreq='Frequent visits: 7 days ({a}) · 30 days ({b}) · 90 days ({c})';T.en.hmDay='Daily (14 days)';T.en.hmWeek='Weekly (8 weeks)';T.en.hmMonth='Monthly (6 months)';T.en.allTypes='All types';T.en.allShifts='All shifts';T.en.hmTotal='Total';T.en.hmInj='Injuries';T.en.hmEmps='Employees';T.en.hmRate='Injuries per 100 employees';T.en.hmTop='Most injuries';T.en.hmCrit='Count = visits recorded for the department in the period shown. The shift is derived from visit time: morning 08:00-15:59, evening 16:00-23:59, night 00:00-07:59 (visits without a time are hidden when a shift is selected). Injury rate = department injuries / registered department employees x 100.';T.en.abcMonths='months';T.en.abcUnits='Quantity (units)';T.en.abcValue='Consumption value';T.en.abcShare='Share';T.en.abcCum='Cumulative';T.en.abcClass='Class';T.en.abcTotal='Total consumption value';T.en.abcWatch='Low stock';T.en.abcNoPrice='Some dispensing has no price';T.en.abcNoPriceN='{n} item(s) have dispensing with no recorded price, so their value is understated. Enter the box price in stock.';T.en.abcCrit='Value = quantity dispensed x unit price at dispensing time. A = items making up the first 80% of value, B = up to 95%, C = the rest. A guide for purchasing and counting priorities, not a replacement for the pharmacist\'s judgement.';T.en.fcTitle='Expected consumption for next month';T.en.fcActual='Last month (actual)';T.en.fcForecast='Forecast';T.en.fcStock='Stock';T.en.fcCover='Lasts (months)';T.en.fcOutDate='Expected stock-out';T.en.fcReorder='Suggested order';T.en.fcAtRisk='Items at risk of running out';T.en.fcHist='Complete months available';T.en.fcMonthly='Monthly consumption';T.en.fcs_ok='OK';T.en.fcs_low='Low';T.en.fcs_short='Running out';T.en.fcs_out='Out of stock';T.en.fcs_expired='Expired';T.en.fcExpUnits='expired: {n}';T.en.fcInsufficient='Not enough data to forecast: at least 3 full months of recorded dispensing are needed, {n} available. Only actual consumption is shown.';T.en.fcCrit='Forecast = weighted average of the last 3 complete months (latest weighs 3, then 2, then 1). The number in brackets = what the system would have forecast for last month. Available stock excludes expired batches. Suggested order = forecast + 20% buffer - usable stock, in boxes. A statistical estimate to be reviewed by the pharmacist or doctor.';T.ar.secTitle='الأمان والتنبيهات';T.ar.lockLabel='القفل التلقائي';T.ar.lockOff='بدون';T.ar.minWord='دقيقة';T.ar.lockHint='بعد مدة عدم استخدام يُقفل التطبيق ويطلب كلمة السر. الإعداد خاص بهذا الجهاز.';T.ar.expDaysLbl='التنبيه قبل انتهاء الصلاحية (يوم)';T.ar.expDaysHint='الأصناف التي تنتهي صلاحيتها خلال هذه المدة تظهر كتنبيه.';T.ar.lockTitle='التطبيق مقفول';T.ar.lockNote='اكتب كلمة السر للمتابعة، الحساب:';T.ar.lockPass='كلمة السر';T.ar.unlock='فتح';T.ar.lockBad='كلمة السر غير صحيحة';T.ar.defTitle='القيم الافتراضية للزيارة';T.ar.defNote='تُملأ تلقائيًا عند تسجيل زيارة جديدة، ويمكن تغييرها في كل زيارة. الإعداد خاص بهذا الجهاز.';T.ar.noneOpt='بدون';T.ar.hdrTitle='ترويسة التقارير المطبوعة';T.ar.hdrNote='تظهر في أعلى كل تقرير أو ملف مطبوع. الإعداد خاص بهذا الجهاز.';T.ar.hdrName='اسم الشركة';T.ar.hdrAddr='العنوان';T.ar.hdrSig='اسم وصفة المسؤول (يظهر تحت خانة التوقيع)';T.ar.hdrLogo='اختيار شعار';T.ar.hdrLogoDel='حذف الشعار';T.ar.hdrSave='حفظ الترويسة';T.ar.prefSaved='تم الحفظ';T.ar.aboutTitle='عن التطبيق';T.ar.verLabel='رقم النسخة';T.ar.updNote='لو رفعت تحديثًا ولم يظهر، اضغط تحقق وسيُعاد تحميل التطبيق بآخر نسخة.';T.ar.updBtn='تحقق من التحديث';T.ar.updChecking='جارٍ التحقق من التحديث...';T.ar.updOffline='لا يوجد اتصال بالإنترنت';T.en.secTitle='Security and alerts';T.en.lockLabel='Auto-lock';T.en.lockOff='Off';T.en.minWord='min';T.en.lockHint='After a period of inactivity the app locks and asks for your password. This setting is per device.';T.en.expDaysLbl='Expiry warning (days)';T.en.expDaysHint='Items expiring within this period are shown as alerts.';T.en.lockTitle='App locked';T.en.lockNote='Enter your password to continue, account:';T.en.lockPass='Password';T.en.unlock='Unlock';T.en.lockBad='Wrong password';T.en.defTitle='Visit defaults';T.en.defNote='Filled in automatically when you log a new visit, and can be changed per visit. This setting is per device.';T.en.noneOpt='None';T.en.hdrTitle='Printed report header';T.en.hdrNote='Shown at the top of every printed report or file. This setting is per device.';T.en.hdrName='Company name';T.en.hdrAddr='Address';T.en.hdrSig='Officer name and title (shown under the signature box)';T.en.hdrLogo='Choose logo';T.en.hdrLogoDel='Remove logo';T.en.hdrSave='Save header';T.en.prefSaved='Saved';T.en.aboutTitle='About the app';T.en.verLabel='Version';T.en.updNote='If you published an update and it does not show, tap Check and the app reloads with the latest version.';T.en.updBtn='Check for update';T.en.updChecking='Checking for update...';T.en.updOffline='No internet connection';T.ar.anDisp='الصرف المتكرر';T.ar.dispTitle='الموظفون الذين صُرف لهم دواء {n} مرات أو أكثر';T.ar.dispTimes='مرات الصرف';T.ar.dispUnits='إجمالي الوحدات';T.ar.dispMeds='الأدوية';T.ar.dispDates='تواريخ الصرف';T.ar.dispMin='الحد الأدنى لعدد المرات';T.ar.dispMonth='هذا الشهر';T.ar.disp30='آخر 30 يوم';T.ar.disp90='آخر 90 يوم';T.ar.dispAll='كل الفترات';T.ar.dispCount='عدد الموظفين';T.ar.dispNone='لا يوجد موظفون بهذا العدد في الفترة المختارة.';T.ar.dispCrit='«حسب الوحدات»: يُجمع عدد الوحدات (الأقراص) المصروفة لكل موظف في الفترة، ويظهر من وصل للحد المختار أو تجاوزه. حد الصرف الشهري المسجل في التطبيق هو الافتراضي (3). «حسب عدد مرات الصرف»: كل زيارة صُرف فيها دواء تُحسب مرة. الموظف يُعرّف بالرقم الوظيفي، فالأسماء المتشابهة بأرقام مختلفة تظهر منفصلة.';T.ar.dispTitleU='الموظفون الذين صُرف لهم {n} وحدات أو أكثر';T.ar.dispModeU='حسب الوحدات (الأقراص)';T.ar.dispModeV='حسب عدد مرات الصرف';T.ar.dispReach='وصلوا الحد ({n} وحدات أو أكثر)';T.ar.dispOver='تجاوزوا الحد (أكثر من {n})';T.en.anDisp='Repeat dispensing';T.en.dispTitle='Employees dispensed medicine {n} or more times';T.en.dispTimes='Times';T.en.dispUnits='Total units';T.en.dispMeds='Medicines';T.en.dispDates='Dates';T.en.dispMin='Minimum times';T.en.dispMonth='This month';T.en.disp30='Last 30 days';T.en.disp90='Last 90 days';T.en.dispAll='All time';T.en.dispCount='Employees';T.en.dispNone='No employees with this count in the selected period.';T.en.dispCrit='By units: the units (pills) dispensed to each employee in the period are summed, showing those who reached or exceeded the chosen limit. The monthly allowance saved in the app (3) is the default. By times: each visit with a dispensed medicine counts once. An employee is identified by employee ID, so similar names with different IDs appear separately.';T.en.dispTitleU='Employees dispensed {n} or more units';T.en.dispModeU='By units (pills)';T.en.dispModeV='By number of times';T.en.dispReach='Reached the limit ({n}+ units)';T.en.dispOver='Exceeded the limit (more than {n})';T.ar.impBtn='استيراد موظفين من Excel';T.ar.impTpl='تحميل نموذج';T.ar.impTitle='استيراد الموظفين';T.ar.impRows='صف';T.ar.impNew='موظفون جدد سيُضافون';T.ar.impFill='موظفون موجودون سيُستكمل ناقص بياناتهم';T.ar.impSame='موجودون بدون تغيير';T.ar.impSkipNoCode='تم تخطيهم لعدم وجود رقم وظيفي';T.ar.impDup='مكررون داخل الملف (تم تخطيهم)';T.ar.impNewDepts='أقسام جديدة ستُضاف للقائمة';T.ar.impNote='لا يتم تعديل أو حذف أي بيانات موجودة، فقط الحقول الفارغة تُستكمل. التعريف بالرقم الوظيفي.';T.ar.impGo='تأكيد الاستيراد';T.ar.impDone='تمت إضافة {n} موظف واستكمال بيانات {f}';T.ar.impNoLib='تعذر تحميل أداة Excel، تأكد من الإنترنت';T.ar.impBad='تعذر قراءة الملف';T.ar.impEmpty='لم يتم العثور على أسماء في الملف';T.ar.close='إغلاق';T.ar.cancel='إلغاء';T.ar.bkXlsx='نسخة احتياطية Excel';T.ar.bkJson='نسخة احتياطية كاملة (JSON)';T.ar.bkNote='تنزّل كل بيانات التطبيق في ملف. احتفظ بها خارج التليفون، وهي تحتوي بيانات طبية فتعامل معها بسرية.';T.ar.auTitle='سجل النشاط';T.ar.auNote='يسجل من أضاف أو عدّل أو حذف، ومتى. لا يحتوي على محتوى الحالات الطبية، فقط اسم العنصر والحقول المتغيرة. يظهر للأدمن فقط.';T.ar.auReload='تحديث';T.ar.auSearch='بحث بالاسم أو المستخدم';T.ar.auUser='المستخدم';T.ar.auAction='العملية';T.ar.auTable='القسم';T.ar.auItem='العنصر';T.ar.auChanged='الحقول المتغيرة';T.ar.auNone='لا توجد عمليات مطابقة.';T.ar.au_insert='إضافة';T.ar.au_update='تعديل';T.ar.au_delete='حذف';T.ar.aut_fc_visits='الزيارات';T.ar.aut_fc_employees='الموظفون';T.ar.aut_fc_stock='المخزن';T.ar.aut_fc_screenings='الفحوصات';T.ar.aut_fc_handovers='التسليم';T.ar.aut_fc_requests='الطلبات';T.ar.aut_fc_campaigns='الحملات';T.en.impBtn='Import employees from Excel';T.en.impTpl='Download template';T.en.impTitle='Import employees';T.en.impRows='rows';T.en.impNew='New employees to add';T.en.impFill='Existing employees to complete';T.en.impSame='Already exist, unchanged';T.en.impSkipNoCode='Skipped, no employee ID';T.en.impDup='Duplicates inside the file (skipped)';T.en.impNewDepts='New departments to add to the list';T.en.impNote='Nothing existing is changed or deleted, only empty fields are filled. Employees are identified by employee ID.';T.en.impGo='Confirm import';T.en.impDone='Added {n} employees and completed {f}';T.en.impNoLib='Could not load the Excel tool, check your internet';T.en.impBad='Could not read the file';T.en.impEmpty='No names found in the file';T.en.close='Close';T.en.cancel='Cancel';T.en.bkXlsx='Excel backup';T.en.bkJson='Full backup (JSON)';T.en.bkNote='Downloads all app data to a file. Keep it off the phone. It contains medical data, so handle it confidentially.';T.en.auTitle='Activity log';T.en.auNote='Records who added, edited or deleted, and when. It does not contain medical case content, only the item name and the changed fields. Visible to admins only.';T.en.auReload='Refresh';T.en.auSearch='Search by name or user';T.en.auUser='User';T.en.auAction='Action';T.en.auTable='Section';T.en.auItem='Item';T.en.auChanged='Changed fields';T.en.auNone='No matching activity.';T.en.au_insert='Added';T.en.au_update='Edited';T.en.au_delete='Deleted';T.en.aut_fc_visits='Visits';T.en.aut_fc_employees='Employees';T.en.aut_fc_stock='Stock';T.en.aut_fc_screenings='Screenings';T.en.aut_fc_handovers='Handovers';T.en.aut_fc_requests='Requests';T.en.aut_fc_campaigns='Campaigns';T.ar.sortLbl='الترتيب';T.ar.sortName='الاسم (أ ← ي)';T.ar.sortNameD='الاسم (ي ← أ)';T.ar.sortCode='الرقم الوظيفي';T.ar.sortLast='آخر زيارة (الأحدث)';T.ar.sortLastOld='آخر زيارة (الأقدم)';T.ar.sortVisits='الأكثر زيارات';T.ar.sortAdded='تاريخ الإضافة (الأحدث)';T.ar.sortAddedOld='تاريخ الإضافة (الأقدم)';T.ar.empAllDepts='كل الأقسام';T.ar.empFilter='تصفية';T.ar.evAll='كل الموظفين';T.ar.evWith='زاروا العيادة';T.ar.evWithout='لم يزوروا العيادة';T.ar.evNoCode='بدون رقم وظيفي';T.ar.empShown='{n} من {m} موظف';T.ar.empMore='عرض المزيد';T.ar.noCodeTag='بدون رقم وظيفي';T.ar.empXlsx='تصدير القائمة';T.ar.empPrintBtn='طباعة القائمة';T.en.sortLbl='Sort';T.en.sortName='Name (A-Z)';T.en.sortNameD='Name (Z-A)';T.en.sortCode='Employee ID';T.en.sortLast='Last visit (newest)';T.en.sortLastOld='Last visit (oldest)';T.en.sortVisits='Most visits';T.en.sortAdded='Date added (newest)';T.en.sortAddedOld='Date added (oldest)';T.en.empAllDepts='All departments';T.en.empFilter='Filter';T.en.evAll='All employees';T.en.evWith='Visited the clinic';T.en.evWithout='Never visited';T.en.evNoCode='No employee ID';T.en.empShown='{n} of {m} employees';T.en.empMore='Show more';T.en.noCodeTag='No employee ID';T.en.empXlsx='Export list';T.en.empPrintBtn='Print list';T.ar.noExp='بدون تاريخ';T.en.noExp='No date';T.ar.wdLot='الدفعة (تاريخ الصلاحية)';T.en.wdLot='Batch (expiry)';
+T.ar.repInjAn='تحليل الإصابات';T.ar.injWork='إصابات عمل (أثناء العمل)';T.ar.injOff='إصابات خارج العمل';T.ar.injHosp='إصابات تم تحويلها للمستشفى';T.ar.injLeaveN='إصابات بإجازة';
+T.ar.topReasons='أكثر أسباب الزيارة للعيادة';T.ar.topInjForms='أكثر أشكال الإصابات تكرارًا';T.ar.injKind='نوع الإصابة';T.ar.injPart='مكان الإصابة بالجسم';T.ar.injWhere='الماكينة / مكان الحادث';
+T.ar.pct='النسبة';T.ar.rate100='لكل 100 موظف';T.ar.autoNotes='ملاحظات من البيانات المسجلة';T.ar.unclassified='غير مصنف';T.ar.unspecifiedPlace='غير محدد';
+T.ar.refWork='التحويلات للمستشفى — إصابات عمل';T.ar.refSick='التحويلات للمستشفى — مرضي (وإصابات خارج العمل)';T.ar.dxInj='التشخيص / الإصابة';
+T.ar.leaveInj='إجازات إصابات العمل';T.ar.leaveSick='الإجازات المرضية';T.ar.leaveFrom='من';T.ar.leaveTo='إلى';T.ar.leaveReturn='العودة للعمل';T.ar.leaveCont='تمتد للشهر التالي';T.ar.noLeaves='لا توجد إجازات في هذا الشهر.';
+T.ar.kInjLeave='أيام إجازة إصابات العمل';T.ar.kSickLeave='أيام الإجازة المرضية';
+T.ar.nNoInj='لا توجد إصابات مسجلة في هذا الشهر.';T.ar.nTopDept='أكثر قسم إصابات: {d} ({n} إصابة، {p}% من الإصابات)';T.ar.nTopPlace='أكثر ماكينة / مكان تكرارًا في الحوادث: {p} ({n})';T.ar.nTopForm='أكثر شكل إصابة: {f} ({n})';
+T.ar.nWorkOff='إصابات العمل: {w} — إصابات خارج العمل: {o}';T.ar.nInjRef='إصابات احتاجت تحويلًا للمستشفى: {n}';T.ar.nInjLeave='إصابات صُرفت عنها إجازة: {n} حالة بإجمالي {d} يوم';T.ar.nUp='الإصابات ارتفعت عن الشهر السابق ({b} ← {a})';T.ar.nDown='الإصابات انخفضت عن الشهر السابق ({b} ← {a})';
+T.en.repInjAn='Injury analysis';T.en.injWork='Work injuries (during work)';T.en.injOff='Injuries outside work';T.en.injHosp='Injuries referred to hospital';T.en.injLeaveN='Injuries with leave';
+T.en.topReasons='Top reasons for clinic visits';T.en.topInjForms='Most frequent injury patterns';T.en.injKind='Injury type';T.en.injPart='Body part';T.en.injWhere='Machine / place of incident';
+T.en.pct='Share';T.en.rate100='per 100 employees';T.en.autoNotes='Notes from the recorded data';T.en.unclassified='Unclassified';T.en.unspecifiedPlace='Not specified';
+T.en.refWork='Hospital referrals — work injuries';T.en.refSick='Hospital referrals — sick (and non-work injuries)';T.en.dxInj='Diagnosis / injury';
+T.en.leaveInj='Work-injury leave';T.en.leaveSick='Sick leave';T.en.leaveFrom='From';T.en.leaveTo='To';T.en.leaveReturn='Back to work';T.en.leaveCont='continues next month';T.en.noLeaves='No leave this month.';
+T.en.kInjLeave='Work-injury leave days';T.en.kSickLeave='Sick-leave days';
+T.en.nNoInj='No injuries recorded this month.';T.en.nTopDept='Department with most injuries: {d} ({n} injuries, {p}% of all)';T.en.nTopPlace='Most frequent machine / place: {p} ({n})';T.en.nTopForm='Most frequent injury pattern: {f} ({n})';
+T.en.nWorkOff='Work injuries: {w} — outside work: {o}';T.en.nInjRef='Injuries needing hospital referral: {n}';T.en.nInjLeave='Injuries with leave: {n} cases, {d} days in total';T.en.nUp='Injuries rose vs last month ({b} → {a})';T.en.nDown='Injuries fell vs last month ({b} → {a})';
 T.ar.wdOlder='توجد دفعة أقدم صلاحية ({x}) لم تُسحب بعد. هل تريد السحب من هذه الدفعة؟';T.en.wdOlder='A batch with an earlier expiry ({x}) is still in stock. Withdraw from this batch anyway?';
 T.ar.wdYes='نعم، اسحب';T.en.wdYes='Yes, withdraw';T.ar.expMonth='تاريخ الصلاحية (شهر/سنة)';T.en.expMonth='Expiry (month/year)';
 T.ar.outerExp='صلاحية الدولاب الخارجي (شهر/سنة)';T.en.outerExp='Outer cabinet expiry (month/year)';
@@ -1217,7 +1233,7 @@ function alSheet(m){
 }
 
 /* ---------- stock helpers ---------- */
-var EXP_SOON=+store.get('expDays','60')||60;var APP_VER='v23.2';
+var EXP_SOON=+store.get('expDays','60')||60;var APP_VER='v23.4';
 function daysTo(d){if(!d)return null;var p=d.split('-'),n=new Date();return Math.round((new Date(+p[0],+p[1]-1,+p[2])-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);}
 function addD(d,n){var p=d.split('-'),x=new Date(+p[0],+p[1]-1,+p[2]);x.setDate(x.getDate()+n);return ds(x);}
 /* Expiry is tracked per batch (month/year): boxes in the inner cabinet by lot, plus the loose units in the outer cabinet. */
@@ -2413,7 +2429,7 @@ function delta(c,p){
 /* ---------- analytics ---------- */
 function analyze(m){
  var vs=S.visits.filter(function(x){return x.date.slice(0,7)===m;});
- var a={m:m,vs:vs,visits:vs.length,injuries:0,workInj:0,sick:0,checkups:0,leaveDays:0,leaveCases:0,refs:[],medQty:0,cost:0,injDept:{},visDept:{},reasons:{},meds:{},emps:{}};
+ var a={m:m,vs:vs,visits:vs.length,injuries:0,workInj:0,sick:0,checkups:0,leaveDays:0,leaveCases:0,injLeaveDays:0,refs:[],medQty:0,cost:0,injDept:{},visDept:{},reasons:{},meds:{},emps:{}};
  vs.forEach(function(x){
   var ty=x.type||'checkup',dp=x.dept||'-';
   if(ty==='injury'){a.injuries++;if(x.workRelated!==false)a.workInj++;a.injDept[dp]=(a.injDept[dp]||0)+1;}
@@ -2421,7 +2437,7 @@ function analyze(m){
   a.visDept[dp]=(a.visDept[dp]||0)+1;
   a.emps[x.empRef||x.worker]=1;
   var ld=+x.leaveDays||0;
-  if(ld>0){a.leaveDays+=ld;a.leaveCases++;var rs=(x.diagnosis||x.complaint||t('unspecified')).trim();var o=a.reasons[rs]||(a.reasons[rs]={n:0,d:0});o.n++;o.d+=ld;}
+  if(ld>0){a.leaveDays+=ld;a.leaveCases++;if(ty==='injury'&&x.workRelated!==false)a.injLeaveDays+=ld;var rs=(x.diagnosis||x.complaint||t('unspecified')).trim();var o=a.reasons[rs]||(a.reasons[rs]={n:0,d:0});o.n++;o.d+=ld;}
   if(x.referred)a.refs.push(x);
   (x.meds||[]).forEach(function(md){a.medQty+=md.qty;var c=md.qty*(md.cost||0);a.cost+=c;var o2=a.meds[md.name]||(a.meds[md.name]={q:0,c:0});o2.q+=md.qty;o2.c+=c;});
  });
@@ -2559,19 +2575,104 @@ function empDoc(e){
 function pairsTbl(title,pairs,h2){
  return '<h2>'+esc(title)+'</h2>'+(pairs.length?'<table><tr><th>&nbsp;</th><th style="width:20%">'+esc(h2||t('count'))+'</th></tr>'+pairs.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>';}).join('')+'</table>':'<p>'+esc(t('noData'))+'</p>');
 }
+/* ---------- v23.3 monthly report: injury analysis, referrals split, leave periods ---------- */
+function nrm(s){return String(s==null?'':s).replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase();}
+function toks(s){return nrm(s).split(/[^ء-يa-z0-9]+/).filter(Boolean);}
+function stemsOf(w){var o=[w];['وال','بال','لل','ال','و','ب','ل','ف'].forEach(function(p){if(w.indexOf(p)===0&&w.length-p.length>=2)o.push(w.slice(p.length));});return o;}
+var KINDS=[['كسر',['كسر','كسور']],['هرس / بتر',['هرس','بتر','سحق','انحشار','حشر','محشور']],['حروق',['حرق','حروق','حرارة','حراره']],['صدمة كهربائية',['صعق','كهربائيه','كهربائي']],
+ ['جسم غريب',['غريب','شظيه','شظايا']],['جرح قطعي',['جرح','جروح','قطع','قطعي','خدش','سحجه','سحجات','تسلخ','تسلخات','وخز']],['التواء / شد عضلي',['التواء','التوا','ملخ','شد','تمزق']],
+ ['رضوض / كدمات',['رض','رضوض','كدمه','كدمات','ورم','تورم','ضربه','اصطدام']],['سقوط / انزلاق',['سقوط','سقط','انزلاق','انزلق','وقع']],['لسع / لدغ',['لسع','لدغ','لدغه','لسعه']]];
+var PARTS=[['الإصبع',['اصبع','اصابع','اصبعه','ابهام','سبابه','خنصر','بنصر']],['اليد / الكف',['يد','ايد','كف','راحه','رسغ','معصم','يدي']],['الذراع',['ذراع','دراع','كوع','ساعد','عضد']],['الكتف',['كتف']],
+ ['الظهر',['ظهر','فقرات','قطني','قطنيه','عمود']],['الرقبة',['رقبه','عنق']],['العين',['عين','عيون','عينه']],['الرأس / الوجه',['راس','جبهه','وجه','فروه','دماغ','حاجب','ذقن']],['الأذن',['اذن','اذان']],['الأنف',['انف']],
+ ['الفم / الأسنان',['فم','سن','اسنان','شفه','لسان']],['الصدر / الضلوع',['صدر','ضلوع','ضلع']],['البطن',['بطن','معده']],['القدم / الرجل',['قدم','رجل','ارجل','كعب','مشط','ركبه','ساق','فخذ','كاحل','ورك']]];
+var PLACES=[['الميكسر',['ميكسر','خلاط']],['الفرن / الأفران',['فرن','افران']],['الخراطة',['خراطه','مخرطه','مخارط','خراط']],['CNC',['cnc']],['الونش / الكلارك',['ونش','كلارك','كلاركات','شوكه','رافعه']],
+ ['خط التعبئة / التغليف',['تعبئه','تغليف','كرتون','كراتين','كرتونه','سير']],['المخازن / التخزين',['مخزن','مخازن','تخزين','باليت','طبليه']],['المولد',['مولد']],['الضواغط',['ضاغط','ضواغط','كمبروسر']],
+ ['الورشة / الصيانة / اللحام',['ورشه','صيانه','لحام']],['الطباعة',['طباعه','طابعه']],['السلم',['سلم','سلالم','درج']],['الأرضية',['ارضيه','ارض','بلاط']],['البوفيه / المطبخ',['بوفيه','مطبخ']]];
+var MACH=['ماكينه','ماكينات','مكنه','مكينه','ماكنه','مكن','ماكن'];
+function hitList(text,list,all){var ts=toks(text),set={},out=[];ts.forEach(function(w){stemsOf(w).forEach(function(s){set[s]=1;});});
+ for(var i=0;i<list.length;i++){var ws=list[i][1];for(var j=0;j<ws.length;j++){if(set[ws[j]]){out.push(list[i][0]);if(!all)return out;break;}}}return out;}
+function firstHit(text,list){return hitList(text,list,false)[0]||'';}
+function isoAdd(d,n){var p=String(d).split('-');var dt=new Date(+p[0],+p[1]-1,+p[2]+n);var m=dt.getMonth()+1,dd=dt.getDate();return dt.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd;}
+function isWorkInj(x){return (x.type||'')==='injury'&&x.workRelated!==false;}
+function visitReason(x){
+ var tx=(x.diagnosis||'')+' '+(x.complaint||''),k=firstHit(tx,KINDS),p=firstHit(tx,PARTS);
+ if(k&&p)return k+' — '+p;if(k)return k;
+ if((x.type||'')==='injury'){var raw0=(x.diagnosis||x.complaint||'').trim();return p?('إصابة — '+p):(raw0||t('unspecified'));}
+ return (x.diagnosis||x.complaint||'').trim()||t('unspecified');
+}
+function tally(){var o={};return {add:function(label,n){var k=nrm(label).replace(/\s+/g,' ').trim();var e=o[k]||(o[k]={l:label,n:0});e.n+=(n||1);},list:function(lim){var r=Object.keys(o).map(function(k){return [o[k].l,o[k].n];}).sort(function(a,b){return b[1]-a[1];});return lim?r.slice(0,lim):r;}};}
+function injAn(a){
+ var inj=a.vs.filter(function(x){return (x.type||'')==='injury';});
+ var o={n:inj.length,work:0,off:0,kinds:tally(),parts:tally(),places:tally(),forms:tally(),reasons:tally(),injRefs:0,withLeave:0,leaveDays:0};
+ inj.forEach(function(x){
+  if(x.workRelated!==false)o.work++;else o.off++;
+  var tx=(x.diagnosis||'')+' '+(x.complaint||'')+' '+(x.injuryCause||'')+' '+(x.injuryPlace||'');
+  var k=firstHit(tx,KINDS),p=firstHit(tx,PARTS);
+  o.kinds.add(k||t('unclassified'));o.parts.add(p||t('unclassified'));o.forms.add(k&&p?k+' — '+p:(k||p||t('unclassified')));
+  var pl=hitList((x.injuryPlace||'')+' '+(x.injuryCause||''),PLACES,true);
+  if(!pl.length&&hitList((x.injuryPlace||'')+' '+(x.injuryCause||''),[['م',MACH]],false).length)pl=['ماكينة (غير محددة)'];
+  if(!pl.length)pl=[t('unspecifiedPlace')];
+  pl.forEach(function(q){o.places.add(q);});
+  if(x.referred)o.injRefs++;
+  if(+x.leaveDays>0){o.withLeave++;o.leaveDays+=(+x.leaveDays);}
+ });
+ return o;
+}
+function reasonsAll(a){var tl=tally();a.vs.forEach(function(x){tl.add(visitReason(x));});return tl.list(10);}
+function bar(p,c){return '<span class="pbar" style="display:inline-block;height:8px;width:'+Math.max(2,Math.round(p*0.9))+'px;background:'+(c||'#c0392b')+';border-radius:3px;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact"></span>';}
+function pctTbl(title,pairs,total,c,extraCol){
+ if(!pairs.length)return '<h2>'+esc(title)+'</h2><p>'+esc(t('noData'))+'</p>';
+ return '<h2>'+esc(title)+'</h2><table><tr><th>&nbsp;</th><th style="width:14%">'+esc(t('count'))+'</th><th style="width:30%">'+esc(t('pct'))+'</th>'+(extraCol?'<th style="width:16%">'+esc(extraCol[0])+'</th>':'')+'</tr>'+pairs.map(function(r){var p=total?Math.round(r[1]/total*100):0;return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+bar(p,c)+' <bdi dir="ltr">'+p+'%</bdi></td>'+(extraCol?'<td>'+esc(extraCol[1](r))+'</td>':'')+'</tr>';}).join('')+'</table>';
+}
+function deptEmpCount(){var o={};S.employees.forEach(function(e){var d=e.dept||'-';o[d]=(o[d]||0)+1;});return o;}
+function leaveInfo(x){var d=+x.leaveDays||0,from=x.date,ret=x.returnDate||isoAdd(x.date,d),to=x.returnDate&&x.returnDate>x.date?isoAdd(x.returnDate,-1):isoAdd(x.date,Math.max(d-1,0));return {from:from,to:to,ret:ret,days:d};}
+function leaveTbl(title,list,m){
+ if(!list.length)return '<h2>'+esc(title)+' (0)</h2><p>'+esc(t('noLeaves'))+'</p>';
+ var tot=0;
+ var rows=list.map(function(x){var L=leaveInfo(x);tot+=L.days;var cont=L.to.slice(0,7)>m;
+  return '<tr><td>'+esc(x.worker)+'</td><td>'+esc(x.empId||'')+'</td><td>'+esc(x.dept||'')+'</td><td>'+esc(x.diagnosis||x.complaint||'')+'</td><td>'+esc(fmt(L.from))+'</td><td>'+esc(fmt(L.to))+(cont?' <small>('+esc(t('leaveCont'))+')</small>':'')+'</td><td><b>'+L.days+'</b></td><td>'+esc(fmt(L.ret))+'</td></tr>';}).join('');
+ return '<h2>'+esc(title)+' ('+list.length+')</h2><table><tr><th>'+esc(t('worker'))+'</th><th>'+esc(t('empId'))+'</th><th>'+esc(t('dept'))+'</th><th>'+esc(t('dxInj'))+'</th><th>'+esc(t('leaveFrom'))+'</th><th>'+esc(t('leaveTo'))+'</th><th>'+esc(t('days'))+'</th><th>'+esc(t('leaveReturn'))+'</th></tr>'+rows+'<tr><th colspan="6">'+esc(t('total'))+'</th><th colspan="2">'+tot+' '+esc(t('days'))+'</th></tr></table>';
+}
+function refTbl(title,list){
+ if(!list.length)return '<h2>'+esc(title)+' (0)</h2><p>'+esc(t('noRefs'))+'</p>';
+ return '<h2>'+esc(title)+' ('+list.length+')</h2><table><tr><th>'+esc(t('date'))+'</th><th>'+esc(t('worker'))+'</th><th>'+esc(t('empId'))+'</th><th>'+esc(t('dept'))+'</th><th>'+esc(t('dxInj'))+'</th><th>'+esc(t('hospital'))+'</th><th>'+esc(t('refReason'))+'</th><th>'+esc(t('exitTime'))+'</th></tr>'+list.map(function(x){return '<tr><td>'+esc(fmt(x.date))+'</td><td>'+esc(x.worker)+'</td><td>'+esc(x.empId||'')+'</td><td>'+esc(x.dept||'')+'</td><td>'+esc((x.type==='injury'&&x.workRelated===false?t('offWork')+': ':'')+(x.diagnosis||x.complaint||''))+'</td><td>'+esc(x.hospital||'')+'</td><td>'+esc(x.refReason||'')+'</td><td>'+esc(x.refExit||'')+'</td></tr>';}).join('')+'</table>';
+}
+function monthNotes(a,b,ia,emp){
+ var L=[],dd=sortedPairs(a.injDept);
+ if(!ia.n)return [t('nNoInj')];
+ if(dd.length){var d0=dd[0],ec=emp[d0[0]],rt=ec?(' — '+fm(d0[1]/ec*100)+' '+t('rate100')):'';L.push(t('nTopDept').replace('{d}',d0[0]).replace('{n}',d0[1]).replace('{p}',Math.round(d0[1]/ia.n*100))+rt);}
+ var pl=ia.places.list().filter(function(r){return r[0]!==t('unspecifiedPlace');});if(pl.length)L.push(t('nTopPlace').replace('{p}',pl[0][0]).replace('{n}',pl[0][1]));
+ var fm0=ia.forms.list().filter(function(r){return r[0]!==t('unclassified');});if(fm0.length)L.push(t('nTopForm').replace('{f}',fm0[0][0]).replace('{n}',fm0[0][1]));
+ L.push(t('nWorkOff').replace('{w}',ia.work).replace('{o}',ia.off));
+ if(ia.injRefs)L.push(t('nInjRef').replace('{n}',ia.injRefs));
+ if(ia.withLeave)L.push(t('nInjLeave').replace('{n}',ia.withLeave).replace('{d}',ia.leaveDays));
+ if(b.injuries!==a.injuries)L.push(t(a.injuries>b.injuries?'nUp':'nDown').replace('{a}',a.injuries).replace('{b}',b.injuries));
+ return L;
+}
 function monthlyDoc(m){
- var a=analyze(m),b=analyze(prevMonth(m));
+ var a=analyze(m),b=analyze(prevMonth(m)),ia=injAn(a),emp=deptEmpCount();
  var mon=function(n){return fm(n)+' '+t('cur');};
- var K=[[t('visits'),a.visits,b.visits],[t('kInj'),a.injuries,b.injuries],[t('workInj'),a.workInj,b.workInj],[t('sick'),a.sick,b.sick],[t('checkup'),a.checkups,b.checkups],[t('kLeave'),a.leaveDays,b.leaveDays],[t('kRefs'),a.refs.length,b.refs.length],
+ var K=[[t('visits'),a.visits,b.visits],[t('kInj'),a.injuries,b.injuries],[t('workInj'),a.workInj,b.workInj],[t('sick'),a.sick,b.sick],[t('checkup'),a.checkups,b.checkups],[t('kLeave'),a.leaveDays,b.leaveDays],[t('kInjLeave'),a.injLeaveDays,b.injLeaveDays],[t('kSickLeave'),a.leaveDays-a.injLeaveDays,b.leaveDays-b.injLeaveDays],[t('kRefs'),a.refs.length,b.refs.length],
   [t('kEmps'),a.nEmps,b.nEmps],[t('kMedQty'),a.medQty,b.medQty],[t('kAvgMed'),fm(a.avgMed),fm(b.avgMed)],[t('kCost'),mon(a.cost),mon(b.cost)],[t('kAvgCost'),mon(a.avgCost),mon(b.avgCost)]];
  var kr=K.map(function(r){var c=parseFloat(r[1]),p=parseFloat(r[2]);var ch=(!isNaN(c)&&!isNaN(p)&&p)?(Math.round((c-p)/p*100)+'%'):'';return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td dir="ltr">'+esc(ch)+'</td></tr>';}).join('');
- var refRows=a.refs.map(function(x){return '<tr><td>'+esc(fmt(x.date))+'</td><td>'+esc(x.worker)+'</td><td>'+esc(x.dept)+'</td><td>'+esc(x.hospital||'')+'</td><td>'+esc(x.refReason||'')+'</td><td>'+esc(x.refExit||'')+'</td></tr>';}).join('');
+ var refW=a.refs.filter(isWorkInj),refS=a.refs.filter(function(x){return !isWorkInj(x);});
+ var lvW=a.vs.filter(function(x){return +x.leaveDays>0&&isWorkInj(x);}),lvS=a.vs.filter(function(x){return +x.leaveDays>0&&!isWorkInj(x);});
  var mk=Object.keys(a.meds).sort(function(x,y){return a.meds[y].q-a.meds[x].q;});
  var medRows=mk.map(function(k){return '<tr><td>'+esc(k)+'</td><td>'+a.meds[k].q+'</td><td>'+esc(fm(a.meds[k].c))+'</td></tr>';}).join('');
+ var notes=monthNotes(a,b,ia,emp);
+ var injDeptPairs=sortedPairs(a.injDept);
  return docHead(t('monthlyReport')+' - '+monthLabel(m))+
   '<h2>'+esc(t('summary'))+'</h2><table><tr><th>'+esc(t('metric'))+'</th><th>'+esc(monthLabel(m))+'</th><th>'+esc(t('prevM'))+'</th><th>'+esc(t('change'))+'</th></tr>'+kr+'</table>'+
-  pairsTbl(t('injByDept'),sortedPairs(a.injDept))+pairsTbl(t('visByDept'),sortedPairs(a.visDept))+pairsTbl(t('sickReasons'),reasonRows(a))+
-  '<h2>'+esc(t('refList'))+' ('+a.refs.length+')</h2>'+(refRows?'<table><tr><th>'+esc(t('date'))+'</th><th>'+esc(t('worker'))+'</th><th>'+esc(t('dept'))+'</th><th>'+esc(t('hospital'))+'</th><th>'+esc(t('refReason'))+'</th><th>'+esc(t('exitTime'))+'</th></tr>'+refRows+'</table>':'<p>'+esc(t('noRefs'))+'</p>')+
+  pctTbl(t('topReasons'),reasonsAll(a),a.visits,'#0f8a76')+
+  '<h2>'+esc(t('repInjAn'))+' ('+ia.n+')</h2>'+kvTbl([[t('injWork'),String(ia.work)],[t('injOff'),String(ia.off)],[t('injHosp'),String(ia.injRefs)],[t('injLeaveN'),ia.withLeave?ia.withLeave+' ('+ia.leaveDays+' '+t('days')+')':'0']])+
+  '<h3>'+esc(t('autoNotes'))+'</h3><ul>'+notes.map(function(n){return '<li>'+esc(n)+'</li>';}).join('')+'</ul>'+
+  pctTbl(t('topInjForms'),ia.forms.list(10),ia.n)+
+  pctTbl(t('injKind'),ia.kinds.list(),ia.n)+pctTbl(t('injPart'),ia.parts.list(),ia.n)+
+  pctTbl(t('injWhere'),ia.places.list(10),ia.n)+
+  pctTbl(t('injByDept'),injDeptPairs,ia.n,'#c0392b',[t('rate100'),function(r){var e=emp[r[0]];return e?fm(r[1]/e*100):'';}])+
+  pctTbl(t('visByDept'),sortedPairs(a.visDept),a.visits,'#0f8a76')+
+  refTbl(t('refWork'),refW)+refTbl(t('refSick'),refS)+
+  leaveTbl(t('leaveInj'),lvW,m)+leaveTbl(t('leaveSick'),lvS,m)+
   '<h2>'+esc(t('topMeds'))+'</h2>'+(medRows?'<table><tr><th>'+esc(t('medName'))+'</th><th>'+esc(t('qty'))+'</th><th>'+esc(t('kCost'))+' ('+esc(t('cur'))+')</th></tr>'+medRows+'</table>':'<p>'+esc(t('noData'))+'</p>')+
   '<h2>'+esc(t('tempSummary'))+'</h2>'+kvTbl([[t('readings'),String(a.tempN)],[t('outN'),String(a.tempOut),a.tempOut>0]])+sigBlock();
 }
@@ -2612,10 +2713,12 @@ function monthSheets(m){
    x.type==='injury'?x.injuryPlace:'',x.type==='injury'?x.injuryCause:'',x.type==='injury'?x.injuryTime:'',x.type==='injury'?(x.workRelated===false?t('offWork'):t('duringWork')):'',x.referred?t('yesRef'):'',x.hospital,x.refReason,x.refExit,+x.leaveDays||0,medsText(x),fm(c),x.followup,x.officer,x.returnDate||''];});
  var dep=[[t('dept'),t('visits'),t('kInj')]].concat(sortedPairs(a.visDept).map(function(r){return [r[0],r[1],a.injDept[r[0]]||0];}));
  var rs=[[t('sickReasons'),t('count'),t('kLeave')]].concat(Object.keys(a.reasons).map(function(k){return [k,a.reasons[k].n,a.reasons[k].d];}));
- var rf=[[t('date'),t('worker'),t('dept'),t('hospital'),t('refReason'),t('exitTime')]].concat(a.refs.map(function(x){return [x.date,x.worker,x.dept,x.hospital,x.refReason,x.refExit];}));
+ var rf=[[t('date'),t('worker'),t('empId'),t('dept'),t('vtype'),t('dxInj'),t('hospital'),t('refReason'),t('exitTime')]].concat(a.refs.slice().sort(function(p,q){return (isWorkInj(q)?1:0)-(isWorkInj(p)?1:0)||(p.date<q.date?-1:1);}).map(function(x){return [x.date,x.worker,x.empId,x.dept,isWorkInj(x)?t('refWork'):t('refSick'),x.diagnosis||x.complaint||'',x.hospital,x.refReason,x.refExit];}));
+ var ia=injAn(a),inj=[[t('repInjAn'),t('count')]].concat([[t('injWork'),ia.work],[t('injOff'),ia.off],[t('injHosp'),ia.injRefs]]).concat([[],[t('topInjForms'),t('count')]],ia.forms.list(),[[],[t('injKind'),t('count')]],ia.kinds.list(),[[],[t('injPart'),t('count')]],ia.parts.list(),[[],[t('injWhere'),t('count')]],ia.places.list(),[[],[t('injByDept'),t('count')]],sortedPairs(a.injDept));
+ var lv=[[t('vtype'),t('worker'),t('empId'),t('dept'),t('dxInj'),t('leaveFrom'),t('leaveTo'),t('days'),t('leaveReturn')]].concat(sortV(a.vs).filter(function(x){return +x.leaveDays>0;}).sort(function(p,q){return (isWorkInj(q)?1:0)-(isWorkInj(p)?1:0);}).map(function(x){var L=leaveInfo(x);return [isWorkInj(x)?t('leaveInj'):t('leaveSick'),x.worker,x.empId,x.dept,x.diagnosis||x.complaint||'',L.from,L.to,L.days,L.ret];}));
  var ms=[[t('medName'),t('qty'),t('kCost')+' ('+t('cur')+')']].concat(Object.keys(a.meds).map(function(k){return [k,a.meds[k].q,fm(a.meds[k].c)];}));
  var tr=tempRows(a.temps);
- return [[t('summary'),sum],[t('visits'),[vh].concat(vr)],[t('byDept'),dep],[t('sickReasons'),rs],[t('refList'),rf],[t('meds'),ms],[t('temps'),tr]];
+ return [[t('summary'),sum],[t('visits'),[vh].concat(vr)],[t('byDept'),dep],[t('sickReasons'),rs],[t('repInjAn'),inj],[t('refList'),rf],[t('leaveInj')+' / '+t('leaveSick'),lv],[t('meds'),ms],[t('temps'),tr]];
 }
 function tempRows(list){return [[t('date'),t('time'),t('place'),t('tempC'),t('humidity'),t('minC'),t('maxC'),t('okRange'),t('notes'),t('by')]].concat(list.slice().sort(byDT).map(function(r){return [r.date,r.time,r.place,r.temp,r.humidity==null?'':r.humidity,r.min,r.max,tempOut(r)?t('outRange'):t('okRange'),r.note,r.by];}));}
 
