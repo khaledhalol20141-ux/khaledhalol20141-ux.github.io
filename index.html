@@ -829,7 +829,7 @@ var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI
 var sb=null;
 try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});}catch(e){sb=null;}
 var TEAM=['doctor','nurse','admin','management'];
-var WRITE_ACTS=['yrDel','yrReset','kitNew','kitQuick','kitDel','kitCopy','kitItemEdit','kitItemDel','kitStd','impGo','qcPick','addOpen', 'addSave', 'campDel', 'dedOpen', 'dedSave', 'delItem', 'delVisit', 'editVisit', 'empDel', 'empEdit', 'empNew', 'fuDone', 'hDel', 'hImport', 'hmDel', 'placeDel', 'recvOpen', 'recvSave', 'reqAdv', 'reqDel', 'reqFor', 'sDel', 'sEdit', 'sSave', 'scDel', 'scPick', 'tempDel', 'toggleMed', 'visitFor', 'wdOpen', 'wdSave', 'setBool', 'setType', 'qtyMed'];
+var WRITE_ACTS=['yrColAdd','yrColDel','yrDel','yrReset','kitNew','kitQuick','kitDel','kitCopy','kitItemEdit','kitItemDel','kitStd','impGo','qcPick','addOpen', 'addSave', 'campDel', 'dedOpen', 'dedSave', 'delItem', 'delVisit', 'editVisit', 'empDel', 'empEdit', 'empNew', 'fuDone', 'hDel', 'hImport', 'hmDel', 'placeDel', 'recvOpen', 'recvSave', 'reqAdv', 'reqDel', 'reqFor', 'sDel', 'sEdit', 'sSave', 'scDel', 'scPick', 'tempDel', 'toggleMed', 'visitFor', 'wdOpen', 'wdSave', 'setBool', 'setType', 'qtyMed'];
 var WRITE_FORMS=['yrAdd','kitAdd','kitItem','kitCheck','kitOpenF','kitRefill','camp', 'emp', 'handover', 'hmedAdd', 'limit', 'place', 'req', 'scr', 'stockAdd', 'temp', 'uadd', 'visit'];
 function isViewer(){return S.role==='management';}
 function isTeam(){return TEAM.indexOf(S.role)>-1;}
@@ -1261,6 +1261,19 @@ T.ar.lkSoft="ناعم ودائري";T.en.lkSoft="Soft & round";
 T.ar.lkSharp="حاد ورسمي";T.en.lkSharp="Sharp & formal";
 T.ar.lkFlat="مسطح";T.en.lkFlat="Flat";
 T.ar.lkNeon="متوهج";T.en.lkNeon="Glow";
+T.ar.yRecv="المستلم عند الاستلام";T.en.yRecv="Received at takeover";
+T.ar.yTitle="عنوان الطلبية";T.en.yTitle="Order title";
+T.ar.yMode="طريقة حساب المطلوب";T.en.yMode="How to calculate";
+T.ar.yModeUse="من الاستهلاك (مع هامش أمان)";T.en.yModeUse="From consumption (+margin)";
+T.ar.yModeRecv="من الاستلام: المطلوب = المستلم − الموجود";T.en.yModeRecv="From takeover: needed = received − in stock";
+T.ar.yRDate="تاريخ استلام العيادة";T.en.yRDate="Takeover date";
+T.ar.yRFrom="استلمت من";T.en.yRFrom="Received from";
+T.ar.yModeNote="اكتب في عمود «المستلم» الكمية اللي استلمتها لكل صنف. المطلوب هيتحسب = المستلم − الموجود حاليًا، والمستهلك = نفس الفرق. أي صنف مفيش له «مستلم» بيتحسب بالطريقة العادية.";T.en.yModeNote="Enter the quantity received for each item. Needed = received − current stock, and consumed = same difference. Items without a received value use the normal method.";
+T.ar.yColsT="الأعمدة والملاحظات";T.en.yColsT="Columns & notes";
+T.ar.yNewCol="اسم عمود جديد (مثال: المورد)";T.en.yNewCol="New column name";
+T.ar.yAddCol="إضافة عمود";T.en.yAddCol="Add column";
+T.ar.yNotesT="ملاحظات عامة (بتتطبع مع التقرير)";T.en.yNotesT="General notes (printed)";
+T.ar.yNotesPh="اكتب أي ملاحظات للإدارة...";T.en.yNotesPh="Notes for management...";
 function t(k){return (T[S.lang]&&T[S.lang][k])||T.ar[k]||k;}
 function fmt(d){if(!d)return '';var p=d.split('-');var dt=new Date(+p[0],+p[1]-1,+p[2]);return dt.toLocaleDateString(S.lang==='ar'?'ar-EG-u-nu-latn':'en-GB',{day:'numeric',month:'short',year:'numeric'});}
 function monthLabel(m){var p=m.split('-');return new Date(+p[0],+p[1]-1,1).toLocaleDateString(S.lang==='ar'?'ar-EG-u-nu-latn':'en-GB',{month:'short',year:'2-digit'});}
@@ -1414,7 +1427,7 @@ function alSheet(m){
 
 /* ---------- stock helpers ---------- */
 S.an=anLoadSt();
-var EXP_SOON=+store.get('expDays','60')||60;var APP_VER='v24.2';
+var EXP_SOON=+store.get('expDays','60')||60;var APP_VER='v24.4';
 function daysTo(d){if(!d)return null;var p=d.split('-'),n=new Date();return Math.round((new Date(+p[0],+p[1]-1,+p[2])-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);}
 function addD(d,n){var p=d.split('-'),x=new Date(+p[0],+p[1]-1,+p[2]);x.setDate(x.getDate()+n);return ds(x);}
 /* Expiry is tracked per batch (month/year): boxes in the inner cabinet by lot, plus the loose units in the outer cabinet. */
@@ -1698,8 +1711,8 @@ function kitMonthSec(m){
 
 /* ---------- v24.1 annual order ---------- */
 var AN_CATS=['med','kit','sup','dev','other'];
-function anLoadSt(){var o=store.get('annual',{})||{};return {months:+o.months||12,margin:o.margin==null?15:+o.margin,ov:o.ov||{},extra:o.extra||[],rows:null,loaded:false,busy:false,err:''};}
-function anSave(){try{store.set('annual',{months:S.an.months,margin:S.an.margin,ov:S.an.ov,extra:S.an.extra});}catch(e){}}
+function anLoadSt(){var o=store.get('annual',{})||{};return {months:+o.months||12,margin:o.margin==null?15:+o.margin,mode:o.mode||'use',rdate:o.rdate||'',rfrom:o.rfrom||'',title:o.title||'',cols:o.cols||{},ccols:o.ccols||[],cv:o.cv||{},notes:o.notes||'',ov:o.ov||{},extra:o.extra||[],rows:null,loaded:false,busy:false,err:''};}
+function anSave(){try{store.set('annual',{months:S.an.months,margin:S.an.margin,mode:S.an.mode,rdate:S.an.rdate,rfrom:S.an.rfrom,title:S.an.title,cols:S.an.cols,ccols:S.an.ccols,cv:S.an.cv,notes:S.an.notes,ov:S.an.ov,extra:S.an.extra});}catch(e){}}
 function anFetch(force){
  var a=S.an;if(a.busy||(a.loaded&&!force))return;
  if(!sb){a.rows=S.moves.filter(function(m){return m.kind==='out';});a.loaded=true;return;}
@@ -1707,14 +1720,26 @@ function anFetch(force){
  function page(i){return sb.from('fc_moves').select('name,qty,date').eq('kind','out').gte('date',from).order('date').range(i*1000,i*1000+999).then(function(r){if(r.error)throw r.error;var d=r.data||[];out=out.concat(d);if(d.length===1000&&i<30)return page(i+1);return out;});}
  page(0).then(function(rows){a.rows=rows;a.loaded=true;a.busy=false;if(S.view==='annual')render();}).catch(function(e){a.err=(e&&e.message)||'';a.rows=S.moves.filter(function(m){return m.kind==='out';});a.loaded=true;a.busy=false;if(S.view==='annual')render();});
 }
+var YR_COLS=[['rec','yRecv'],['cons','yCons'],['cur','yCur'],['qty','yQty'],['cost','yCost'],['total','yTotal'],['note','notes']];
+function yrOn(id){var v=S.an.cols[id];return v==null?true:!!v;}
+function yrRowNote(r){var v=S.an.cv['n~'+r.key];return v==null?(r.note||''):v;}
+function yrTot(r){var q=+r.qty||0,p=+r.cost||0;return (p&&q)?yrNum(p*q):'';}
+function yrColsList(){
+ var L=[];YR_COLS.forEach(function(c){if(yrOn(c[0]))L.push({id:c[0],label:t(c[1]),get:function(r){
+  if(c[0]==='rec')return r.rec===''||r.rec==null?'':r.rec;if(c[0]==='cons')return r.cons===''?'':r.cons;if(c[0]==='cur')return r.cur===''?'':r.cur;
+  if(c[0]==='qty')return +r.qty||0;if(c[0]==='cost')return r.cost?yrNum(r.cost):'';if(c[0]==='total')return yrTot(r);return yrRowNote(r);}});});
+ S.an.ccols.forEach(function(cc){L.push({id:'c:'+cc.id,label:cc.name,get:function(r){var v=S.an.cv[cc.id+'~'+r.key];return v==null?'':v;}});});
+ return L;
+}
 function anOv(a,f,key,auto){var v=a.ov[f+'~'+key];return v==null?auto:v;}
 function anRows(){
  var a=S.an,mo=a.months,from=addD(today(),-30*mo),use={},rows=[];
  (a.rows||[]).forEach(function(m){if(m.date>=from)use[m.name]=(use[m.name]||0)+Math.abs(+m.qty||0);});
  var k=1+(+a.margin||0)/100;
  function mk(cat,key,name,unit,cons,cur,qty0,cost,note,extra){
-  var q=a.ov[key]!=null?a.ov[key]:qty0;
-  return {cat:cat,key:key,name:name,unit:unit,cons:anOv(a,'c',key,cons),cur:anOv(a,'u',key,cur),qty:q,cost:anOv(a,'p',key,cost),note:note||'',extra:extra};}
+  var rec=anOv(a,'r',key,''),cu=anOv(a,'u',key,cur),hasR=(rec!==''&&rec!=null),fromR=(a.mode==='recv'&&hasR),dl=fromR?Math.max(0,(+rec||0)-(+cu||0)):null;
+  var q=a.ov[key]!=null?a.ov[key]:(fromR?dl:qty0);
+  return {cat:cat,key:key,name:name,unit:unit,rec:rec,cons:anOv(a,'c',key,fromR?dl:cons),cur:cu,qty:q,cost:anOv(a,'p',key,cost),note:note||'',extra:extra};}
  S.stock.slice().sort(byName).forEach(function(s){
   var key='s|'+s.name,cons=use[s.name]||0,cur=totalUnits(s),c2=+anOv(a,'c',key,cons)||0,u2=+anOv(a,'u',key,cur)||0,sug=Math.max(0,Math.ceil(c2*12/mo*k-u2));
   rows.push(mk('med',key,s.name,s.unit||'',cons,cur,sug,+s.cost||0,''));
@@ -1737,20 +1762,34 @@ function annualView(){
  function sect(cat){
   var rs=rows.filter(function(r){return r.cat===cat;});if(!rs.length&&cat!=='med')return '';
   function inp(f,r,v,w){return '<input type="number" min="0" step="any" data-aq="'+f+'~'+esc(r.key)+'" value="'+esc(v==null?'':v)+'" style="width:'+(w||70)+'px" dir="ltr">';}
-  var head='<tr><th>'+esc(t('kItemName'))+'</th><th>'+esc(t('yCons'))+'</th><th>'+esc(t('yCur'))+'</th><th>'+esc(t('yQty'))+'</th><th>'+esc(t('yCost'))+'</th><th>'+esc(t('yTotal'))+'</th><th class="wonly"></th></tr>';
-  var body=rs.map(function(r){var q=+r.qty||0,c=+r.cost||0;
-   return '<tr><td>'+(r.extra?'<input type="text" data-aq="n~'+esc(r.extra)+'" value="'+esc(r.name)+'" style="width:130px">':esc(r.name))+(r.unit?' <small class="meta">'+esc(r.unit)+'</small>':'')+(r.note?'<br><small class="meta">'+esc(r.note)+'</small>':'')+'</td>'+
-    '<td>'+inp('c',r,r.cons)+'</td><td>'+inp('u',r,r.cur)+'</td><td>'+inp('q',r,r.qty)+'</td><td>'+inp('p',r,r.cost,76)+'</td><td>'+(c&&q?yrNum(q*c):'<span class="meta">—</span>')+'</td>'+
+  function txt(f,r,v,w){return '<input type="text" data-ac="'+esc(f)+'~'+esc(r.key)+'" value="'+esc(v==null?'':v)+'" style="width:'+(w||120)+'px">';}
+  var cl=yrColsList();
+  var head='<tr><th>'+esc(t('kItemName'))+'</th>'+cl.map(function(c){return '<th>'+esc(c.label)+'</th>';}).join('')+'<th class="wonly"></th></tr>';
+  var body=rs.map(function(r){
+   var cells=cl.map(function(c){var v=c.get(r);
+    if(c.id==='rec')return '<td>'+inp('r',r,r.rec)+'</td>';if(c.id==='cons')return '<td>'+inp('c',r,r.cons)+'</td>';if(c.id==='cur')return '<td>'+inp('u',r,r.cur)+'</td>';
+    if(c.id==='qty')return '<td>'+inp('q',r,r.qty)+'</td>';if(c.id==='cost')return '<td>'+inp('p',r,r.cost,76)+'</td>';if(c.id==='total')return '<td>'+(v===''?'<span class="meta">—</span>':v)+'</td>';
+    if(c.id==='note')return '<td>'+txt('n',r,v,140)+'</td>';return '<td>'+txt(c.id.slice(2),r,v,110)+'</td>';}).join('');
+   return '<tr><td>'+(r.extra?'<input type="text" data-aq="n~'+esc(r.extra)+'" value="'+esc(r.name)+'" style="width:130px">':esc(r.name))+(r.unit?' <small class="meta">'+esc(r.unit)+'</small>':'')+'</td>'+cells+
     '<td class="wonly">'+(r.extra?'<button class="ib del" data-act="yrDel" data-id="'+esc(r.extra)+'" aria-label="'+esc(t('kDel'))+'">'+ic('trash')+'</button>':'')+'</td></tr>';}).join('');
   var sub=yrTotals(rs);
   return '<section class="card"><h2>'+esc(t('yc_'+cat))+' <small class="meta">('+sub.n+' · '+fmtMoney(sub.tot)+')</small></h2>'+(rs.length?'<div style="overflow-x:auto"><table class="ktbl">'+head+body+'</table></div>':'<p class="meta">'+esc(t('noData'))+'</p>')+'</section>';
  }
  var catOpts=AN_CATS.filter(function(c){return c!=='med'&&c!=='kit';}).map(function(c){return '<option value="'+c+'">'+esc(t('yc_'+c))+'</option>';}).join('');
  var form='<form data-form="yrAdd" class="card wonly"><h2>'+esc(t('yAddLine'))+'</h2><div class="grid2">'+field('yx-name',t('kItemName')+' *','<input type="text" id="yx-name">')+field('yx-cat',t('yCat'),'<select id="yx-cat">'+catOpts+'</select>')+field('yx-qty',t('yQty'),'<input type="number" min="0" id="yx-qty" value="1" dir="ltr" style="text-align:start">')+field('yx-unit',t('kUnit'),'<input type="text" id="yx-unit">')+field('yx-cost',t('yCost'),'<input type="number" min="0" step="0.01" id="yx-cost" dir="ltr" style="text-align:start">')+field('yx-note',t('notes'),'<input type="text" id="yx-note">')+'</div><div class="err" id="yx-err" style="margin-top:10px"></div><div class="actions" style="margin-top:12px"><button class="btn" type="submit">'+esc(t('kSave'))+'</button></div></form>';
- return '<div class="ph"><h2>'+esc(t('annual'))+' '+yr+'</h2></div>'+
-  '<section class="card"><p class="meta" style="margin:0 0 12px">'+esc(t('yNote'))+'</p><div class="grid2">'+field('y-m',t('yBasis'),sel)+field('y-g',t('yMargin'),'<input type="number" min="0" max="200" data-an="margin" value="'+esc(a.margin)+'" dir="ltr" style="text-align:start">')+'</div>'+
+ return '<div class="ph"><h2>'+esc(a.title||(t('annual')+' '+yr))+'</h2></div>'+
+  '<section class="card"><p class="meta" style="margin:0 0 12px">'+esc(t('yNote'))+'</p><div class="grid2">'+
+  field('y-title',t('yTitle'),'<input type="text" data-an="title" value="'+esc(a.title)+'" placeholder="'+esc(t('annual')+' '+yr)+'">')+
+  field('y-mode',t('yMode'),'<select data-an="mode"><option value="use"'+(a.mode!=='recv'?' selected':'')+'>'+esc(t('yModeUse'))+'</option><option value="recv"'+(a.mode==='recv'?' selected':'')+'>'+esc(t('yModeRecv'))+'</option></select>')+
+  field('y-rd',t('yRDate'),'<input type="date" data-an="rdate" value="'+esc(a.rdate)+'" dir="ltr" style="text-align:start">')+
+  field('y-rf',t('yRFrom'),'<input type="text" data-an="rfrom" value="'+esc(a.rfrom)+'">')+
+  field('y-m',t('yBasis'),sel)+field('y-g',t('yMargin'),'<input type="number" min="0" max="200" data-an="margin" value="'+esc(a.margin)+'" dir="ltr" style="text-align:start">')+'</div>'+(a.mode==='recv'?'<p class="meta" style="margin-top:10px">'+esc(t('yModeNote'))+'</p>':'')+
   (a.busy?'<p class="meta" style="margin-top:10px">'+esc(t('yLoading'))+'</p>':'')+(a.err?'<p class="err" style="margin-top:10px">'+esc(t('yFallback'))+'</p>':'')+
   '<div class="actions" style="margin-top:12px"><button class="btn sm" data-act="yrPrint">'+ic('print')+'<span>'+esc(t('yPrint'))+'</span></button><button class="btn ghost sm" data-act="yrXlsx">'+ic('dl')+'<span>'+esc(t('exportXlsx'))+'</span></button><button class="btn ghost sm" data-act="yrReload">'+ic('auto')+'<span>'+esc(t('yReload'))+'</span></button><button class="btn ghost sm wonly" data-act="yrReset">'+esc(t('yReset'))+'</button><button class="btn ghost sm wonly" data-act="yrClear">'+esc(t('yClear'))+'</button></div></section>'+
+  '<section class="card"><h2>'+esc(t('yColsT'))+'</h2><div class="chips">'+YR_COLS.map(function(c){return '<button type="button" class="chip" data-act="yrCol" data-v="'+c[0]+'" aria-pressed="'+yrOn(c[0])+'">'+esc(t(c[1]))+'</button>';}).join('')+'</div>'+
+  '<div style="margin-top:12px">'+a.ccols.map(function(cc){return '<div class="kv" style="gap:8px"><input type="text" data-an="cname:'+esc(cc.id)+'" value="'+esc(cc.name)+'" style="flex:1"><button class="ib del wonly" data-act="yrColDel" data-id="'+esc(cc.id)+'" aria-label="'+esc(t('kDel'))+'">'+ic('trash')+'</button></div>';}).join('')+'</div>'+
+  '<div class="actions wonly" style="margin-top:10px"><input type="text" id="yc-name" placeholder="'+esc(t('yNewCol'))+'" style="flex:1;min-width:140px"><button class="btn ghost sm" data-act="yrColAdd">'+ic('plus')+'<span>'+esc(t('yAddCol'))+'</span></button></div>'+
+  '<div class="field" style="margin-top:14px"><span class="lbl">'+esc(t('yNotesT'))+'</span><textarea data-an="notes" rows="4" placeholder="'+esc(t('yNotesPh'))+'" style="width:100%">'+esc(a.notes)+'</textarea></div></section>'+
   '<section class="stats"><div class="stat"><b>'+tt.n+'</b><span>'+esc(t('yLines'))+'</span></div><div class="stat"><b>'+fmtMoney(tt.tot)+'</b><span>'+esc(t('yEst'))+'</span></div></section>'+
   AN_CATS.map(sect).join('')+form;
 }
@@ -1761,6 +1800,9 @@ function yrAct(a,p){
  else if(a==='yrReload'){S.an.loaded=false;anFetch(true);render();}
  else if(a==='yrReset'){ask(t('yResetAsk'),t('kYes'),function(){S.an.ov={};anSave();render();});}
  else if(a==='yrClear'){ask(t('yClearAsk'),t('kYes'),function(){anRows().forEach(function(r){S.an.ov[r.key]=0;});anSave();render();});}
+ else if(a==='yrCol'){S.an.cols[p.v]=!yrOn(p.v);anSave();render();}
+ else if(a==='yrColAdd'){var nm=val('yc-name');if(!nm)return;S.an.ccols.push({id:uid(),name:nm});anSave();render();}
+ else if(a==='yrColDel'){S.an.ccols=S.an.ccols.filter(function(c){return c.id!==p.id;});anSave();render();}
  else if(a==='yrDel'){S.an.extra=S.an.extra.filter(function(x){return x.id!==p.id;});delete S.an.ov['x|'+p.id];anSave();render();}
 }
 function yrSubmit(){
@@ -1771,6 +1813,11 @@ function yrSubmit(){
 function yrChange(el){
  var an=el.getAttribute('data-an'),aq=el.getAttribute('data-aq');
  if(an==='months'){S.an.months=+el.value||12;anSave();render();return true;}
+ if(an==='notes'){S.an.notes=el.value;anSave();return true;}
+ if(an&&an.indexOf('cname:')===0){var cid=an.slice(6);S.an.ccols.forEach(function(c){if(c.id===cid)c.name=el.value.trim()||c.name;});anSave();return true;}
+ if(el.getAttribute('data-ac')){var ac=el.getAttribute('data-ac'),pp=ac.indexOf('~');S.an.cv[ac.slice(0,pp)+'~'+ac.slice(pp+1)]=el.value;anSave();return true;}
+ if(an==='mode'){S.an.mode=el.value==='recv'?'recv':'use';anSave();render();return true;}
+ if(an==='title'||an==='rdate'||an==='rfrom'){S.an[an]=el.value.trim();anSave();render();return true;}
  if(an==='margin'){S.an.margin=Math.max(0,parseFloat(el.value)||0);anSave();render();return true;}
  if(aq){var p=aq.indexOf('~'),f=aq.slice(0,p),key=aq.slice(p+1);
   if(f==='n'){S.an.extra.forEach(function(x){if(x.id===key)x.name=el.value.trim()||x.name;});anSave();render();return true;}
@@ -1779,18 +1826,21 @@ function yrChange(el){
  return false;
 }
 function yrDoc(){
- var rows=anRows().filter(function(r){return (+r.qty||0)>0;}),tt=yrTotals(rows),yr=(+today().slice(0,4))+(today().slice(5,7)>='10'?1:0),h='';
+ var rows=anRows().filter(function(r){return (+r.qty||0)>0;}),tt=yrTotals(rows),yr=(+today().slice(0,4))+(today().slice(5,7)>='10'?1:0),h='',cl=yrColsList(),showTot=yrOn('total')||yrOn('cost');
  AN_CATS.forEach(function(c){var rs=rows.filter(function(r){return r.cat===c;});if(!rs.length)return;var st=yrTotals(rs);
-  var tb=[[t('kNo'),t('kItemName'),t('kUnit'),t('yCons'),t('yCur'),t('yQty'),t('yCost'),t('yTotal')]].concat(rs.map(function(r,i){var q=+r.qty||0,p=+r.cost||0;return [i+1,r.name,r.unit,r.cons===''?'':r.cons,r.cur===''?'':r.cur,q,p?yrNum(p):'',p?yrNum(p*q):''];}));
-  tb.push(['',t('yTotal'),'','','','','',st.tot||'']);h+='<h2>'+esc(t('yc_'+c))+'</h2>'+aoaHtml(tb);});
- return docHead(t('annual')+' '+yr)+kvTbl([[t('yBasis'),S.an.months+' '+t('yMonths')],[t('yLines'),String(tt.n)],[t('yEst'),fmtMoney(tt.tot)]])+(h||'<p>'+esc(t('noData'))+'</p>')+sigBlock();
+  var tb=[[t('kNo'),t('kItemName'),t('kUnit')].concat(cl.map(function(x){return x.label;}))].concat(rs.map(function(r,i){return [i+1,r.name,r.unit].concat(cl.map(function(x){return x.get(r);}));}));
+  if(yrOn('total')){var tr=['',t('yTotal'),''];cl.forEach(function(x){tr.push(x.id==='total'?(st.tot||''):'');});tb.push(tr);}
+  h+='<h2>'+esc(t('yc_'+c))+'</h2>'+aoaHtml(tb);});
+ var kv=[[t('yRDate'),S.an.rdate?fmt(S.an.rdate):''],[t('yRFrom'),S.an.rfrom],[t('yMode'),t(S.an.mode==='recv'?'yModeRecv':'yModeUse')],[t('yBasis'),S.an.months+' '+t('yMonths')],[t('yLines'),String(tt.n)]];
+ if(showTot)kv.push([t('yEst'),fmtMoney(tt.tot)]);
+ return docHead(S.an.title||(t('annual')+' '+yr))+kvTbl(kv)+(h||'<p>'+esc(t('noData'))+'</p>')+(S.an.notes?'<h2>'+esc(t('yNotesT'))+'</h2><p style="white-space:pre-wrap;line-height:1.8">'+esc(S.an.notes)+'</p>':'')+sigBlock();
 }
 function yrSheets(){
- var rs=anRows(),a=[[t('yCat'),t('kItemName'),t('kUnit'),t('yCons'),t('yCur'),t('yQty'),t('yCost'),t('yTotal'),t('notes')]];
- rs.forEach(function(r){var q=+r.qty||0,p=+r.cost||0;a.push([t('yc_'+r.cat),r.name,r.unit,r.cons===''?'':r.cons,r.cur===''?'':r.cur,q,p||'',p?yrNum(p*q):'',r.note||'']);});
+ var rs=anRows(),cl=yrColsList(),a=[[t('yCat'),t('kItemName'),t('kUnit')].concat(cl.map(function(x){return x.label;}))];
+ rs.forEach(function(r){a.push([t('yc_'+r.cat),r.name,r.unit].concat(cl.map(function(x){return x.get(r);})));});
+ if(S.an.notes){a.push([]);a.push([t('yNotesT')]);S.an.notes.split('\n').forEach(function(l){a.push([l]);});}
  return [[t('annual'),a]];
 }
-
 function navAll(){return [['home','home',t('home')],['new','plus',t('newVisit')],['visits','clip',t('visits')],['followups','bell',t('followups')],['injuries','cross',t('injReport')],['allowance','pill',t('allowance')],['employees','users',t('employees')],['campaigns','pulse',t('campaigns')],['stock','box',t('stock')],['kits','kit',t('kits')],['temps','temp',t('temps')],['requests','file',t('requests')],['annual','list',t('annual')],['handover','check',t('handover')],['dashboard','dash',t('dashboard')],['reports','chart',t('reports')],['analytics','dash',t('analytics')],['lists','list',t('lists')]].concat(S.role==='admin'?[['audit','clip',t('auTitle')],['users','shield',t('users')]]:[]).concat([['settings','cog',t('settings')]]);}
 function curView(){return S.view==='employee'||S.view==='empForm'?'employees':S.view;}
 var NAV_GROUPS=[['secMain',['home','new','visits','followups','employees','injuries','allowance','campaigns']],['secServices',['stock','kits','temps','requests','annual','handover']],['secAdmin',['dashboard','reports','analytics','audit','lists','users','settings']]];
@@ -3846,7 +3896,7 @@ document.addEventListener('change',function(ev){
  if(el.getAttribute('data-au')){S.au[el.getAttribute('data-au')]=el.value;render();return;}
  if(el.getAttribute('data-logo')){pickLogo(el);el.value='';return;}
  if(el.getAttribute('data-pref')){var pk=el.getAttribute('data-pref');S[pk]=el.value;save(pk);toast(t('prefSaved'));return;}
- if((el.getAttribute('data-an')||el.getAttribute('data-aq'))&&yrChange(el))return;
+ if((el.getAttribute('data-an')||el.getAttribute('data-aq')||el.getAttribute('data-ac'))&&yrChange(el))return;
  if(el.getAttribute('data-kp')){S.kp=el.value;return;}
  if(el.getAttribute('data-al')){S.al.period=el.value;render();return;}
  if(el.getAttribute('data-ij')){S.ij[el.getAttribute('data-ij')]=el.value;render();return;}
